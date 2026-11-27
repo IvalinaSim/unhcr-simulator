@@ -93,7 +93,7 @@ with tab1:
     with col1:
         emp_rate = st.slider("🎯 Равнище на заетост (%):", min_value=float(round(BASE_EMP_RATE, 1)), max_value=66.0, value=float(round(BASE_EMP_RATE, 1)), step=0.1)
     with col2:
-        marginal = st.slider("⚖️ Производителност (× средната):", min_value=1.00, max_value=1.50, value=1.00, step=0.05)
+        marginal = st.slider("⚖️ Производителност (× средната):", min_value=0.75, max_value=1.50, value=1.00, step=0.05)
     with col3:
         formal_rate = st.slider("☀️ Дял формална заетост (%):", min_value=float(round(BASE_FORMAL_RATE, 1)), max_value=100.0, value=float(round(BASE_FORMAL_RATE, 1)), step=0.5)
 
@@ -108,10 +108,17 @@ with tab1:
     vat_gain = vat - BASE_VAT
     share_of_max = gdp / MAX_GDP * 100
 
+    if gdp_gain >= 0:
+        gdp_delta = f"📈 + {EUR(gdp_gain)}"
+        gdp_delta_color = "#38A169"
+    else:
+        gdp_delta = f"📉 - {EUR(abs(gdp_gain))}"
+        gdp_delta_color = "#E53E3E"
+
     body1 = f"""
     <div style="display:flex; gap:16px; flex-wrap:wrap; justify-content:center;">
         {card("Реално работещи", NUM(workers), f"📈 + {NUM(new_workers)} нови работни места", "#2B6CB0")}
-        {card("Годишен принос към БВП", EUR(gdp), f"📈 + {EUR(gdp_gain)}", "#2F855A")}
+        {card("Годишен принос към БВП", EUR(gdp), gdp_delta, "#2F855A", gdp_delta_color)}
         {card("Преки данъци и осигуровки", EUR(taxes), f"💰 + {EUR(tax_gain)}", "#C05621", "#DD6B20")}
         {card("Косвени данъци (ДДС)", EUR(vat), f"🛒 + {EUR(vat_gain)}", "#6B46C1", "#805AD5")}
     </div>
