@@ -31,10 +31,9 @@ BASE_EMP_RATE    = float(BASE_WORKERS / TOTAL_POPULATION_15_64 * 100)
 BASE_FORMAL_RATE = float(BASE_FORMAL_WORKERS / BASE_WORKERS * 100)
 
 GROUPS = {
-    "Временна закрила":     {"curr": 449184337, "gap": 422471448, "pop": 31040, "color": "#3182CE"},
-    "Международна закрила": {"curr":  34379620, "gap":  97097872, "pop":  4258, "color": "#38A169"},
-    "Търсещи закрила":      {"curr":  12686159, "gap": 142076256, "pop":  5890, "color": "#DD6B20"},
-    "Други":                {"curr":         0, "gap":  31046563, "pop":   995, "color": "#805AD5"},
+    "Временна закрила":        {"curr": 449184337, "gap": 422471448, "pop": 31040, "color": "#3182CE"},
+    "Международна закрила":    {"curr":  34379620, "gap":  97097872, "pop":  4258, "color": "#38A169"},
+    "Търсещи закрила и други": {"curr":  12686159, "gap": 173122819, "pop":  6885, "color": "#DD6B20"},
 }
 
 POLICIES = {
@@ -78,25 +77,22 @@ def shell(title, subtitle, body, bg="#f4f6f9"):
 st.title("UNHCR България — Оценка на макроикономическия принос и фискалния ефект от бежанците в България.")
 st.markdown("### ИНТЕРАКТИВЕН СИМУЛАТОР")
 
-tab1, tab2, tab3 = st.tabs([
-    "1 · Заетост и производителност",
-    "2 · Анализ на чувствителността",
-    "3 · Микрополитики"
-])
+tab1, tab2, tab3 = st.tabs(["1 · Само количество", "2 · Чувствителност", "3 · Микро-политики"])
 
 # =============================================================================
-# МОДУЛ 1 — ЗАЕТОСТ И ПРОИЗВОДИТЕЛНОСТ
+# МОДУЛ 1 — КОЛИЧЕСТВЕН СЦЕНАРИЙ
 # =============================================================================
 with tab1:
-    st.markdown("#### Контролен панел — заетост и производителност")
+    st.markdown("#### Контролен панел — количество")
     col1, col2, col3 = st.columns(3)
     with col1:
         emp_rate = st.slider("🎯 Равнище на заетост (%):", min_value=float(round(BASE_EMP_RATE, 1)), max_value=66.0, value=float(round(BASE_EMP_RATE, 1)), step=0.1)
     with col2:
-        marginal = st.slider("⚖️ Производителност (× средната):", min_value=0.75, max_value=1.50, value=1.00, step=0.05)
+        marginal = st.slider("⚖️ Производителност (× средната):", min_value=1.00, max_value=1.50, value=1.00, step=0.05)
     with col3:
         formal_rate = st.slider("☀️ Дял формална заетост (%):", min_value=float(round(BASE_FORMAL_RATE, 1)), max_value=100.0, value=float(round(BASE_FORMAL_RATE, 1)), step=0.5)
 
+    # Изчисления - производителността се прилага върху ВСИЧКИ работници
     workers = max(BASE_WORKERS, round(TOTAL_POPULATION_15_64 * emp_rate / 100.0))
     new_workers = workers - BASE_WORKERS
     gdp = workers * GDP_PER_WORKER * marginal
@@ -108,17 +104,10 @@ with tab1:
     vat_gain = vat - BASE_VAT
     share_of_max = gdp / MAX_GDP * 100
 
-    if gdp_gain >= 0:
-        gdp_delta = f"📈 + {EUR(gdp_gain)}"
-        gdp_delta_color = "#38A169"
-    else:
-        gdp_delta = f"📉 - {EUR(abs(gdp_gain))}"
-        gdp_delta_color = "#E53E3E"
-
     body1 = f"""
     <div style="display:flex; gap:16px; flex-wrap:wrap; justify-content:center;">
         {card("Реално работещи", NUM(workers), f"📈 + {NUM(new_workers)} нови работни места", "#2B6CB0")}
-        {card("Годишен принос към БВП", EUR(gdp), gdp_delta, "#2F855A", gdp_delta_color)}
+        {card("Годишен принос към БВП", EUR(gdp), f"📈 + {EUR(gdp_gain)}", "#2F855A")}
         {card("Преки данъци и осигуровки", EUR(taxes), f"💰 + {EUR(tax_gain)}", "#C05621", "#DD6B20")}
         {card("Косвени данъци (ДДС)", EUR(vat), f"🛒 + {EUR(vat_gain)}", "#6B46C1", "#805AD5")}
     </div>
@@ -130,19 +119,19 @@ with tab1:
         качеството на заетостта.
     </div>"""
     
-    st.markdown(shell("📈 Заетост и производителност", "Какво печели икономиката от промяна в броя работещи и тяхната производителност.", body1), unsafe_allow_html=True)
+    st.markdown(shell("📈 Сценарий „само количество“", "Какво печели икономиката от промяна в броя работещи и тяхната производителност.", body1), unsafe_allow_html=True)
 
 
 # =============================================================================
 # МОДУЛ 2 — АНАЛИЗ НА ЧУВСТВИТЕЛНОСТТА
 # =============================================================================
 with tab2:
-    st.markdown("#### Контролен панел — анализ на чувствителността")
+    st.markdown("#### Контролен панел — чувствителност")
     col1, col2 = st.columns([1, 2])
     with col1:
         success_rate = st.slider("🎯 Успеваемост на политиките (%):", min_value=0, max_value=100, value=50, step=1)
     with col2:
-        selected = st.multiselect("Групи в обхвата:", options=list(GROUPS.keys()), default=list(GROUPS.keys()))
+        selected = st.multiselect("Групи в обхвата:", options=list(GRO बुन्देल.keys()), default=list(GROUPS.keys()))
 
     s = success_rate / 100.0
     sel = selected if selected else list(GROUPS.keys())
@@ -184,10 +173,10 @@ with tab2:
 
 
 # =============================================================================
-# МОДУЛ 3 — МИКРОПОЛИТИКИ
+# МОДУЛ 3 — СИМУЛАТОР НА МИКРО-ПОЛИТИКИ
 # =============================================================================
 with tab3:
-    st.markdown("#### Контролен панел — микрополитики")
+    st.markdown("#### Контролен панел — микро-политики")
     col1, col2, col3 = st.columns(3)
     with col1:
         p_lang = st.slider("🗣️ Езикови курсове (%):", 0, 100, 50, 5)
@@ -233,4 +222,4 @@ with tab3:
         <tbody>{rows_html}</tbody>
     </table>"""
 
-    st.markdown(shell("🧩 Симулатор на микрополитики", "Възвръщаемост на конкретни държавни програми при различна степен на изпълнение.", body3, bg="#f7fafc"), unsafe_allow_html=True)
+    st.markdown(shell("🧩 Симулатор на микро-политики", "Възвръщаемост на конкретни държавни програми при различна степен на изпълнение.", body3, bg="#f7fafc"), unsafe_allow_html=True)
