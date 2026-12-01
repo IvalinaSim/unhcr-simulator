@@ -10,7 +10,7 @@
 import streamlit as st
 
 st.set_page_config(page_title="UNHCR Bulgaria — Scenario simulator", layout="wide",
-                   initial_sidebar_state="expanded")
+                   initial_sidebar_state="collapsed")
 
 # =============================================================================
 # 1. КАЛИБРИРАНИ КОНСТАНТИ (от модела)
@@ -93,6 +93,7 @@ T = {
   "m2_groups": "Групи в обхвата",
   "m2_title": "🎯 Анализ на чувствителността",
   "m2_sub": "Каква част от нереализирания потенциал се превръща в реален БВП при {s}% успеваемост на политиките.",
+  "m2_sub_static": "Каква част от нереализирания потенциал се превръща в реален БВП при различна успеваемост на политиките – общо и по правен статут.",
   "c_curr": "Текущ принос към БВП", "c_curr_d": "калибрирана база",
   "c_rec": "Възвърнати пропуснати ползи", "c_rec_d": "{p}% от {gap} потенциал",
   "c_ach": "Общо достигнат принос към БВП", "c_ach_d": "при {s}% успеваемост",
@@ -146,6 +147,7 @@ T = {
   "m2_groups": "Groups covered",
   "m2_title": "🎯 Sensitivity analysis",
   "m2_sub": "What share of the untapped potential turns into actual GDP at a {s}% policy success rate.",
+  "m2_sub_static": "What share of the untapped potential turns into actual GDP at different policy success rates – overall and by legal status.",
   "c_curr": "Current contribution to GDP", "c_curr_d": "calibrated baseline",
   "c_rec": "Benefits recovered", "c_rec_d": "{p}% of {gap} potential",
   "c_ach": "Total contribution to GDP achieved", "c_ach_d": "at {s}% success",
@@ -177,8 +179,11 @@ T = {
 # =============================================================================
 qp = st.query_params.get("lang", "bg")
 default_idx = 1 if str(qp).lower().startswith("en") else 0
-lang_choice = st.sidebar.radio("Език / Language", ["Български", "English"], index=default_idx)
-L = "en" if lang_choice == "English" else "bg"
+_sp, _lc = st.columns([5, 1])
+with _lc:
+    lang_choice = st.radio("Език / Language", ["BG", "EN"], index=default_idx, horizontal=True,
+                           label_visibility="collapsed")
+L = "en" if lang_choice == "EN" else "bg"
 st.query_params["lang"] = L
 t = T[L]
 
@@ -199,44 +204,133 @@ def mln(x, signed=False):
     return s
 
 # =============================================================================
-# 4. HTML ЕЛЕМЕНТИ
+# 4. ДИЗАЙН (следва визуалната идентичност на доклада)
 # =============================================================================
-def card(title, value, delta, accent, delta_color="#38A169"):
-    return f"""
-    <div style="flex:1; min-width:210px; text-align:center; background:#fff; padding:20px 14px;
-                border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,.06); border-top:5px solid {accent}; margin:5px;">
-        <h4 style="color:#718096; margin:0 0 10px 0; font-weight:500; font-size:12.5px;
-                   text-transform:uppercase; letter-spacing:.4px;">{title}</h4>
-        <div style="font-size:27px; font-weight:700; color:{accent};">{value}</div>
-        <div style="color:{delta_color}; font-size:14px; margin-top:8px; font-weight:600;">{delta}</div>
-    </div>"""
+TEAL, BLUE, LTEAL, MAG, DMAG = "#006B8C", "#0088B0", "#66B8D0", "#D6006C", "#AB0057"
+INK, DGREY, MGREY, LGREY, TINT = "#201E1D", "#4A4746", "#6B6766", "#E4E2E1", "#E3F1F6"
 
-def shell(title, subtitle, body, bg="#f4f6f9"):
-    return f"""
-    <div style="font-family:'Segoe UI',Arial,sans-serif; padding:24px; background:{bg};
-                border-radius:12px; border:1px solid #e2e8f0; margin-top:15px;">
-        <h2 style="color:#1a202c; text-align:center; margin:0 0 6px 0; font-weight:600;">{title}</h2>
-        <p style="text-align:center; color:#4a5568; margin:0 0 18px 0; font-size:14px;">{subtitle}</p>
-        <hr style="border:0; border-top:1px solid #cbd5e0; margin-bottom:22px;">
-        {body}
-    </div>"""
+st.markdown(f"""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=PT+Sans+Narrow:wght@400;700&display=swap');
+html, body, [class*="css"], .stApp, .stMarkdown, p, li, label, input, button {{ font-family: 'Lato', sans-serif !important; color: {INK}; }}
+.stApp {{ background: #FFFFFF; }}
+.block-container {{ padding-top: 1.2rem; max-width: 1180px; }}
+header[data-testid="stHeader"] {{ background: transparent; }}
+[data-testid="stToolbar"], [data-testid="stDecoration"] {{ display: none; }}
+section[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="collapsedControl"] {{ display: none; }}
+div[role="radiogroup"] {{ justify-content: flex-end; gap: 4px; }}
+div[role="radiogroup"] label {{ font-weight: 700; letter-spacing: 1px; }}
+/* табове */
+.stTabs [data-baseweb="tab-list"] {{ gap: 0; border-bottom: 1px solid {LGREY}; }}
+.stTabs [data-baseweb="tab"] {{ height: 46px; padding: 0 22px; font-family: 'PT Sans Narrow', sans-serif !important;
+    font-size: 18px; color: {MGREY}; background: transparent; }}
+.stTabs [data-baseweb="tab"] p {{ font-family: 'PT Sans Narrow', sans-serif !important; font-size: 18px; }}
+.stTabs [aria-selected="true"] {{ color: {TEAL} !important; }}
+.stTabs [aria-selected="true"] p {{ color: {TEAL} !important; }}
+.stTabs [data-baseweb="tab-highlight"] {{ background-color: {TEAL}; height: 3px; }}
+/* плъзгачи */
+.stSlider [data-baseweb="slider"] div[role="slider"] {{ background-color: {TEAL}; border-color: {TEAL}; box-shadow: none; }}
+.stSlider [data-testid="stThumbValue"], .stSlider [data-testid="stSliderThumbValue"] {{ color: {TEAL}; font-weight: 700; }}
+.stSlider label p {{ font-size: 13px; font-weight: 700; color: {DGREY}; }}
+.stMultiSelect [data-baseweb="tag"] {{ background-color: {TEAL}; }}
+/* собствени елементи */
+.hero {{ background: {TEAL}; color: #fff; padding: 26px 32px 24px 32px; margin: 0 0 18px 0; }}
+.hero .kick {{ font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: #A3D5E4; margin-bottom: 8px; }}
+.hero h1 {{ font-family: 'PT Sans Narrow', sans-serif !important; font-weight: 400; font-size: 40px; line-height: 1.1; color: #fff; margin: 0 0 8px 0; padding: 0; }}
+.hero p {{ color: #E3F1F6; font-size: 14px; margin: 0; max-width: 820px; }}
+.kicker {{ font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: {MGREY}; margin: 26px 0 4px 0; }}
+.mtitle {{ font-family: 'PT Sans Narrow', sans-serif !important; font-size: 28px; color: {INK}; margin: 0 0 4px 0; line-height: 1.15; }}
+.msub {{ font-size: 14px; color: {DGREY}; margin: 0 0 18px 0; }}
+.kpis {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin: 6px 0 8px 0; }}
+.kpi {{ border-top: 3px solid var(--c); padding: 12px 2px 4px 2px; }}
+.kpi .lab {{ font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: {MGREY}; min-height: 28px; }}
+.kpi .val {{ font-family: 'PT Sans Narrow', sans-serif; font-size: 36px; line-height: 1.1; color: var(--c); margin-top: 4px; }}
+.kpi .del {{ font-size: 13px; color: {DGREY}; margin-top: 2px; }}
+.bar {{ display: flex; height: 22px; width: 100%; background: {LGREY}; margin: 6px 0 6px 0; }}
+.bar span {{ display: block; height: 100%; }}
+.legend {{ display: flex; flex-wrap: wrap; gap: 18px; font-size: 12.5px; color: {DGREY}; }}
+.legend i {{ display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }}
+.callout {{ background: {TINT}; padding: 16px 20px; margin-top: 18px; font-size: 14px; line-height: 1.6; color: {INK}; }}
+.src {{ font-size: 12px; color: {MGREY}; margin-top: 10px; line-height: 1.5; }}
+.grp {{ border-top: 3px solid var(--c); padding: 10px 0 4px 0; }}
+.grp .nm {{ font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: {MGREY}; min-height: 28px; }}
+.grp .v {{ font-family: 'PT Sans Narrow', sans-serif; font-size: 28px; color: var(--c); }}
+.grp .meta {{ font-size: 12.5px; color: {DGREY}; line-height: 1.55; }}
+.minibar {{ height: 6px; background: {LGREY}; margin: 6px 0 8px 0; }}
+.minibar span {{ display: block; height: 100%; background: var(--c); }}
+table.rt {{ width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; border: none !important; }}
+table.rt th, table.rt td {{ border-left: none !important; border-right: none !important; border-top: none !important; }}
+table.rt th {{ white-space: nowrap; }}
+table.rt th:first-child {{ width: 58%; }}
+table.rt th {{ font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: {MGREY}; font-weight: 700;
+    text-align: left; padding: 8px 10px; border-bottom: 2px solid {INK}; }}
+table.rt td {{ padding: 12px 10px; border-bottom: 1px solid {LGREY}; vertical-align: top; }}
+table.rt td.n {{ text-align: right; white-space: nowrap; font-weight: 700; }}
+table.rt tr.tot td {{ font-weight: 900; border-bottom: 2px solid {INK}; }}
+table.rt .d {{ font-size: 12.5px; color: {MGREY}; margin-top: 3px; }}
+.foot {{ border-top: 1px solid {LGREY}; margin-top: 34px; padding-top: 12px; font-size: 12px; color: {MGREY}; }}
+</style>
+""", unsafe_allow_html=True)
 
-def note(html, color="#0072BC"):
-    return f"""<div style="margin-top:18px; background:#fff; border-left:5px solid {color}; padding:14px 18px;
-                border-radius:8px; color:#2d3748; font-size:13.5px; line-height:1.6;
-                box-shadow:0 2px 5px rgba(0,0,0,.05);">{html}</div>"""
+def kpi(label, value, delta, color=TEAL):
+    return f'<div class="kpi" style="--c:{color}"><div class="lab">{label}</div><div class="val">{value}</div><div class="del">{delta}</div></div>'
+
+def kpis(items):
+    return '<div class="kpis">' + "".join(items) + "</div>"
+
+def header(kicker, title, sub):
+    st.markdown(f'<div class="kicker">{kicker}</div><div class="mtitle">{title}</div><div class="msub">{sub}</div>',
+                unsafe_allow_html=True)
+
+def stacked_bar(parts, total):
+    segs = "".join(f'<span style="width:{max(0, v) / total * 100:.2f}%; background:{c}"></span>' for v, c, _ in parts)
+    leg = "".join(f'<span><i style="background:{c}"></i>{lab}</span>' for _, c, lab in parts)
+    return f'<div class="bar">{segs}</div><div class="legend">{leg}</div>'
 
 # =============================================================================
-# 5. ИНТЕРФЕЙС
+# 5. ДОПЪЛНИТЕЛНИ ТЕКСТОВЕ ЗА ОФОРМЛЕНИЕТО
 # =============================================================================
-st.title(t["title"])
-st.caption(t["subtitle"])
+EXTRA = {
+ "bg": {
+  "hero_kick": "ВКБООН България · Интерактивен инструмент",
+  "hero_sub": "Симулатор към доклада „Оценка на макроикономическия принос и фискалния ефект от бежанците в България“. Променете допусканията и вижте как се променят приносът към БВП и приходите в бюджета.",
+  "k1": "Модул 1", "k2": "Модул 2", "k3": "Модул 3",
+  "bar_curr": "Текущ принос", "bar_add": "Допълнителен принос в сценария", "bar_rest": "Остава до сценарий „Максимум“",
+  "bar2_curr": "Текущ принос", "bar2_rec": "Възвърнати ползи", "bar2_rest": "Невъзвърнати ползи",
+  "total": "Общо",
+  "side_about": "Симулаторът използва калибрираните стойности от модела в доклада. Сценариите оценяват потенциала при промяна на определени условия и не са прогноза.",
+ },
+ "en": {
+  "hero_kick": "UNHCR Bulgaria · Interactive tool",
+  "hero_sub": "A simulator accompanying the report “Assessment of the Macroeconomic Contribution and Fiscal Impact of Refugees in Bulgaria”. Change the assumptions and see how the contribution to GDP and budget revenue change.",
+  "k1": "Module 1", "k2": "Module 2", "k3": "Module 3",
+  "bar_curr": "Current contribution", "bar_add": "Additional contribution in the scenario", "bar_rest": "Remaining to the “Maximum” scenario",
+  "bar2_curr": "Current contribution", "bar2_rec": "Benefits recovered", "bar2_rest": "Benefits not recovered",
+  "total": "Total",
+  "side_about": "The simulator uses the calibrated values of the model presented in the report. The scenarios assess the potential if certain conditions change; they are not a forecast.",
+ },
+}
+for _l in T:
+    T[_l].update(EXTRA[_l])
+    for _k in ("m1_emp", "m1_psi", "m1_formal", "m2_success"):
+        T[_l][_k] = T[_l][_k].split(" ", 1)[1]
+    T[_l]["pol"] = {k: (v[0].split(" ", 1)[1], v[1], v[2]) for k, v in T[_l]["pol"].items()}
+    for _k in ("m1_title", "m2_title", "m3_title"):
+        T[_l][_k] = T[_l][_k].split(" ", 1)[1]
+
+# =============================================================================
+# 6. ИНТЕРФЕЙС
+# =============================================================================
+
+st.markdown(f'''<div class="hero"><div class="kick">{t["hero_kick"]}</div>
+<h1>{t["title"]}</h1><p>{t["hero_sub"]}</p></div>''', unsafe_allow_html=True)
+
 tab1, tab2, tab3 = st.tabs(t["tabs"])
 
 # ---------------------------------------------------------------- Модул 1
 with tab1:
-    st.markdown(f"#### {t['m1_panel']}")
-    c1, c2, c3 = st.columns(3)
+    header(t["k1"], t["m1_title"], t["m1_sub"])
+    c1, c2, c3 = st.columns(3, gap="large")
     with c1:
         emp_rate = st.slider(t["m1_emp"], min_value=round(BASE_EMP_RATE, 1), max_value=66.0,
                              value=round(BASE_EMP_RATE, 1), step=0.1, format="%.1f", help=t["m1_emp_help"])
@@ -247,7 +341,7 @@ with tab1:
         formal_rate = st.slider(t["m1_formal"], min_value=round(BASE_FORMAL_RATE, 1), max_value=100.0,
                                 value=round(BASE_FORMAL_RATE, 1), step=0.5, format="%.1f", help=t["m1_formal_help"])
 
-    closure = (psi - PSI_CURRENT) / (1.0 - PSI_CURRENT)          # 0 = днес, 1 = ψ → 1.0
+    closure = (psi - PSI_CURRENT) / (1.0 - PSI_CURRENT)
     workers = max(BASE_WORKERS, round(TOTAL_POPULATION_15_64 * emp_rate / 100.0))
     new_workers = workers - BASE_WORKERS
     gdp = BASE_GDP + new_workers * NEW_WORKER_GDP + closure * workers * QUALITY_GAIN_PER_WORKER
@@ -259,29 +353,31 @@ with tab1:
     vat_gain = vat - BASE_VAT
     share_of_max = gdp / MAX_GDP * 100
 
-    body1 = f"""
-    <div style="display:flex; gap:16px; flex-wrap:wrap; justify-content:center;">
-        {card(t["c_workers"], num(workers), t["c_workers_d"].format(n=num(new_workers)), "#0072BC")}
-        {card(t["c_gdp"], mln(gdp), mln(gdp_gain, True), "#2F855A")}
-        {card(t["c_tax"], mln(taxes), mln(tax_gain, True), "#C05621", "#DD6B20")}
-        {card(t["c_vat"], mln(vat), mln(vat_gain, True), "#6B46C1", "#805AD5")}
-    </div>
-    {note(t["m1_note"].format(emp=dec(emp_rate), psi=f"{psi:.2f}", share=dec(share_of_max),
-                              max=mln(MAX_GDP), rest=mln(MAX_GDP - gdp)))}
-    <p style="color:#718096; font-size:12px; margin:12px 4px 0 4px;">{t["m1_anchor"]}<br>{t["m1_vat_note"]}</p>"""
-    st.markdown(shell(t["m1_title"], t["m1_sub"], body1), unsafe_allow_html=True)
+    html = kpis([
+        kpi(t["c_workers"], num(workers), t["c_workers_d"].format(n=num(new_workers)), INK),
+        kpi(t["c_gdp"], mln(gdp), mln(gdp_gain, True), TEAL),
+        kpi(t["c_tax"], mln(taxes), mln(tax_gain, True), BLUE),
+        kpi(t["c_vat"], mln(vat), mln(vat_gain, True), DMAG),
+    ])
+    html += '<div style="height:14px"></div>' + stacked_bar(
+        [(BASE_GDP, TEAL, f'{t["bar_curr"]} · {mln(BASE_GDP)}'),
+         (gdp_gain, LTEAL, f'{t["bar_add"]} · {mln(gdp_gain)}'),
+         (MAX_GDP - gdp, LGREY, f'{t["bar_rest"]} · {mln(MAX_GDP - gdp)}')], MAX_GDP)
+    html += '<div class="callout">' + t["m1_note"].format(
+        emp=dec(emp_rate), psi=f"{psi:.2f}", share=dec(share_of_max), max=mln(MAX_GDP), rest=mln(MAX_GDP - gdp)) + "</div>"
+    html += f'<div class="src">{t["m1_anchor"]}<br>{t["m1_vat_note"]}</div>'
+    st.markdown(html, unsafe_allow_html=True)
 
 # ---------------------------------------------------------------- Модул 2
 with tab2:
-    st.markdown(f"#### {t['m2_panel']}")
-    c1, c2 = st.columns([1, 2])
+    header(t["k2"], t["m2_title"], t["m2_sub_static"])
+    c1, c2 = st.columns([1, 2], gap="large")
     with c1:
         success_rate = st.slider(t["m2_success"], 0, 100, 50, 1, help=t["m2_success_help"])
     with c2:
         keys = list(GROUPS.keys())
         selected = st.multiselect(t["m2_groups"], options=keys, default=keys,
                                   format_func=lambda k: t["groups"][k])
-
     s = success_rate / 100.0
     sel = selected if selected else keys
     curr = sum(GROUPS[g]["curr"] for g in sel)
@@ -289,76 +385,58 @@ with tab2:
     recovered = gap * s
     achieved = curr + recovered
 
-    cards2 = "".join([
-        card(t["c_curr"], mln(curr), t["c_curr_d"], "#475569", "#94A3B8"),
-        card(t["c_rec"], mln(recovered), t["c_rec_d"].format(p=success_rate, gap=mln(gap)), "#059669"),
-        card(t["c_ach"], mln(achieved), t["c_ach_d"].format(s=success_rate), "#1D4ED8", "#64748B"),
+    html = kpis([
+        kpi(t["c_curr"], mln(curr), t["c_curr_d"], INK),
+        kpi(t["c_rec"], mln(recovered), t["c_rec_d"].format(p=success_rate, gap=mln(gap)), TEAL),
+        kpi(t["c_ach"], mln(achieved), t["c_ach_d"].format(s=success_rate), BLUE),
     ])
-    rows = ""
+    html += '<div style="height:14px"></div>' + stacked_bar(
+        [(curr, TEAL, f'{t["bar2_curr"]} · {mln(curr)}'),
+         (recovered, LTEAL, f'{t["bar2_rec"]} · {mln(recovered)}'),
+         (gap - recovered, LGREY, f'{t["bar2_rest"]} · {mln(gap - recovered)}')], curr + gap)
+    html += f'<div class="kicker" style="margin-top:30px">{t["m2_break"]}</div>'
+    maxgap = max(GROUPS[g]["gap"] for g in keys)
+    cards = ""
     for g in sel:
         d = GROUPS[g]
         g_rec = d["gap"] * s
-        rows += f"""
-        <div style="flex:1; min-width:190px; background:#fff; padding:16px 14px; border-radius:8px;
-                    border-left:5px solid {d['color']}; box-shadow:0 2px 6px rgba(0,0,0,.05); margin:5px;">
-            <div style="font-size:11.5px; color:#64748B; font-weight:700; text-transform:uppercase;
-                        margin-bottom:8px;">{t['groups'][g]}</div>
-            <div style="font-size:19px; font-weight:800; color:{d['color']};">{mln(g_rec, True)}</div>
-            <div style="font-size:11.5px; color:#94A3B8; margin-top:6px;">
-                {t['m2_new']}: <span style="color:#475569; font-weight:600;">{mln(d['curr'] + g_rec)}</span><br>
-                {t['m2_full']}: {mln(d['gap'])} · ~{num(d['pop'])} {t['m2_people']}
-            </div>
-        </div>"""
-    body2 = f"""
-    <div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:26px; justify-content:center;">{cards2}</div>
-    <h3 style="color:#334155; border-bottom:2px solid #E2E8F0; padding-bottom:8px; font-size:17px; margin-top:20px;">
-        {t['m2_break']}</h3>
-    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:16px;">{rows}</div>
-    <p style="color:#718096; font-size:12px; margin:12px 4px 0 4px;">{t['m2_other_note']}</p>"""
-    st.markdown(shell(t["m2_title"], t["m2_sub"].format(s=success_rate), body2, bg="#f8fafc"),
-                unsafe_allow_html=True)
+        cards += f'''<div class="grp" style="--c:{d['color']}"><div class="nm">{t['groups'][g]}</div>
+            <div class="v">{mln(g_rec, True)}</div>
+            <div class="minibar"><span style="width:{g_rec / maxgap * 100:.1f}%"></span></div>
+            <div class="meta">{t['m2_new']}: <b>{mln(d['curr'] + g_rec)}</b><br>
+            {t['m2_full']}: {mln(d['gap'])}<br>~{num(d['pop'])} {t['m2_people']}</div></div>'''
+    html += f'<div class="kpis" style="margin-top:4px">{cards}</div>'
+    html += f'<div class="src">{t["m2_success_help"]}<br>{t["m2_other_note"]}</div>'
+    st.markdown(html, unsafe_allow_html=True)
 
 # ---------------------------------------------------------------- Модул 3
 with tab3:
-    st.markdown(f"#### {t['m3_panel']}")
-    c1, c2, c3 = st.columns(3)
+    header(t["k3"], t["m3_title"], t["m3_sub"])
+    c1, c2, c3 = st.columns(3, gap="large")
     shares = {}
     for col, key in zip((c1, c2, c3), ("lang", "form", "child")):
         with col:
             shares[key] = st.slider(t["pol"][key][0], 0, 100, 100, 5) / 100.0
-
     tot_gdp = sum(POLICIES[k]["gdp"] * v for k, v in shares.items())
     tot_tax = sum(POLICIES[k]["tax"] * v for k, v in shares.items())
-    cards3 = "".join([
-        card(t["c_add_gdp"], mln(tot_gdp), t["c_add_gdp_d"].format(p=dec(tot_gdp / BASE_GDP * 100)), "#2F855A"),
-        card(t["c_add_tax"], mln(tot_tax), t["c_add_tax_d"], "#C05621", "#DD6B20"),
+
+    html = kpis([
+        kpi(t["c_add_gdp"], mln(tot_gdp), t["c_add_gdp_d"].format(p=dec(tot_gdp / BASE_GDP * 100)), TEAL),
+        kpi(t["c_add_tax"], mln(tot_tax), t["c_add_tax_d"], BLUE),
     ])
-    rows_html = ""
+    rows = ""
     for key, share in shares.items():
         p = POLICIES[key]
-        rows_html += f"""
-        <tr style="border-bottom:1px solid #EDF2F7; background:#fff;">
-            <td style="padding:11px 15px; border-left:4px solid {p['color']};">
-                <b style="color:#2D3748;">{t['pol'][key][1]}</b><br>
-                <span style="font-size:11.5px; color:#718096;">{t['pol'][key][2]}</span></td>
-            <td style="padding:11px 15px; text-align:center; color:#4A5568; font-weight:600;">{share * 100:.0f}%</td>
-            <td style="padding:11px 15px; text-align:right; color:#2F855A; font-weight:700;">{mln(p['gdp'] * share, True)}</td>
-            <td style="padding:11px 15px; text-align:right; color:#C05621; font-weight:700;">{mln(p['tax'] * share, True)}</td>
-        </tr>"""
+        gdp_cell = mln(p["gdp"] * share, True) if p["gdp"] else "–"
+        rows += f'''<tr><td style="border-left:4px solid {p['color']} !important; padding-left:12px"><b>{t['pol'][key][1]}</b>
+            <div class="d">{t['pol'][key][2]}</div></td>
+            <td class="n">{share * 100:.0f}%</td><td class="n" style="color:{TEAL}">{gdp_cell}</td>
+            <td class="n" style="color:{BLUE}">{mln(p['tax'] * share, True)}</td></tr>'''
+    rows += f'''<tr class="tot"><td>{t["total"]}</td><td></td><td class="n" style="color:{TEAL}">{mln(tot_gdp, True)}</td>
+        <td class="n" style="color:{BLUE}">{mln(tot_tax, True)}</td></tr>'''
     th = t["th"]
-    body3 = f"""
-    <div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:24px; justify-content:center;">{cards3}</div>
-    <table style="width:100%; border-collapse:collapse; border-radius:8px; overflow:hidden;
-                  box-shadow:0 2px 8px rgba(0,0,0,.05); font-size:13.5px;">
-        <thead><tr style="background:#EDF2F7; color:#4A5568; font-size:11.5px; text-transform:uppercase;">
-            <th style="padding:11px 15px; text-align:left;">{th[0]}</th>
-            <th style="padding:11px 15px; text-align:center;">{th[1]}</th>
-            <th style="padding:11px 15px; text-align:right;">{th[2]}</th>
-            <th style="padding:11px 15px; text-align:right;">{th[3]}</th>
-        </tr></thead>
-        <tbody>{rows_html}</tbody>
-    </table>"""
-    st.markdown(shell(t["m3_title"], t["m3_sub"], body3, bg="#f7fafc"), unsafe_allow_html=True)
+    html += f'''<table class="rt"><thead><tr><th>{th[0]}</th><th style="text-align:right">{th[1]}</th>
+        <th style="text-align:right">{th[2]}</th><th style="text-align:right">{th[3]}</th></tr></thead><tbody>{rows}</tbody></table>'''
+    st.markdown(html, unsafe_allow_html=True)
 
-st.markdown("---")
-st.caption(t["footer"])
+st.markdown(f'<div class="foot">{t["side_about"]}<br>{t["footer"]}</div>', unsafe_allow_html=True)
