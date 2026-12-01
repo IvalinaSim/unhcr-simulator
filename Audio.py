@@ -177,11 +177,11 @@ T = {
 # =============================================================================
 # 3. ЕЗИК
 # =============================================================================
-qp = st.query_params.get("lang", "bg")
-default_idx = 1 if str(qp).lower().startswith("en") else 0
+if "lang_sel" not in st.session_state:
+    st.session_state["lang_sel"] = "EN" if str(st.query_params.get("lang", "bg")).lower().startswith("en") else "BG"
 _sp, _lc = st.columns([5, 1])
 with _lc:
-    lang_choice = st.radio("Език / Language", ["BG", "EN"], index=default_idx, horizontal=True,
+    lang_choice = st.radio("Език / Language", ["BG", "EN"], key="lang_sel", horizontal=True,
                            label_visibility="collapsed")
 L = "en" if lang_choice == "EN" else "bg"
 st.query_params["lang"] = L
