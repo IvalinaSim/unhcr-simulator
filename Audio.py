@@ -131,7 +131,7 @@ with tab2:
     with col1:
         success_rate = st.slider("🎯 Успеваемост на политиките (%):", min_value=0, max_value=100, value=50, step=1)
     with col2:
-        selected = st.multiselect("Групи в обхвата:", options=list(GRO बुन्देल.keys()), default=list(GROUPS.keys()))
+       selected = st.multiselect("Групи в обхвата:", options=list(GROUPS.keys()), default=list(GROUPS.keys()))
 
     s = success_rate / 100.0
     sel = selected if selected else list(GROUPS.keys())
