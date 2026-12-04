@@ -289,6 +289,7 @@ table.rt .d {{ font-size: 12.5px; color: {MGREY}; margin-top: 3px; }}
 .stButton button[kind="primary"], .stButton button[kind="primary"] p {{ background: {TEAL}; border-color: {TEAL}; color: #fff !important; }}
 .stButton button[kind="secondary"] {{ color: {TEAL}; border-color: {LTEAL}; }}
 /* методология */
+.msub.li {{ margin: 0 0 6px 0; }}
 [class*="st-key-meth_step"] div[role="radiogroup"] {{ justify-content: flex-start; gap: 2px 6px; }}
 [class*="st-key-meth_step"] label p, [class*="st-key-meth_step"] label {{ font-size: 13px !important; font-weight: 400 !important; letter-spacing: 0 !important; }}
 .pick {{ font-size: 14px; font-weight: 700; color: {INK}; margin: 4px 0 2px 0; }}
@@ -758,11 +759,11 @@ with tab4:
         st.latex(f)
     st.markdown(f'<div class="where"><b>{m["where_h"]}:</b> {d["where"]}</div>', unsafe_allow_html=True)
     with st.expander(m["safe_h"]):
-        st.markdown(f'<p class="safe">{m["safe_intro"]}</p>'
-                    + "".join(f'<p class="safe">• <b>{a}:</b> {b}</p>' for a, b in m["safe"])
+        st.markdown(f'<div class="msub li">{m["safe_intro"]}</div>'
+                    + "".join(f'<div class="msub li">• <b>{a}:</b> {b}</div>' for a, b in m["safe"])
                     + f'<div class="callout" style="margin-top:10px">{m["safe_note"]}</div>', unsafe_allow_html=True)
     with st.expander(m["data_h"]):
-        st.markdown(f'<p class="safe">{m["data"]}</p><p class="safe">{m["full"]}</p>', unsafe_allow_html=True)
+        st.markdown(f'<div class="msub li">{m["data"]}</div><div class="msub li">{m["full"]}</div>', unsafe_allow_html=True)
 
 
 # бележката под модулите 1–3 (не се показва в „Методология“)
