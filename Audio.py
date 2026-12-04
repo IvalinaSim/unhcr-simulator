@@ -290,10 +290,9 @@ table.rt .d {{ font-size: 12.5px; color: {MGREY}; margin-top: 3px; }}
 .stButton button[kind="secondary"] {{ color: {TEAL}; border-color: {LTEAL}; }}
 /* методология */
 .pick {{ font-size: 14px; font-weight: 700; color: {INK}; margin: 4px 0 2px 0; }}
-.mstep .sh {{ font-family: 'PT Sans Narrow', sans-serif !important; font-weight: 400; font-size: 25px; color: {INK}; margin-top: 10px; line-height: 1.15; }}
+.mstep {{ margin-top: 14px; }}
 .mstep .tag {{ display: inline-block; font-family: 'Lato', sans-serif; font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase;
     color: {TEAL}; border: 1px solid {LTEAL}; padding: 2px 8px; margin-left: 10px; vertical-align: middle; }}
-.mstep p {{ font-size: 14px; line-height: 1.6; color: {DGREY}; margin: 6px 0 0 0; }}
 .facts {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin: 4px 0 12px 0; }}
 .fact {{ border-left: 3px solid {TEAL}; padding: 2px 0 2px 12px; }}
 .fact .fv {{ font-family: 'PT Sans Narrow', sans-serif; font-size: 26px; color: {TEAL}; line-height: 1.15; }}
@@ -334,8 +333,6 @@ p.safe {{ font-size: 14px; line-height: 1.55; margin: 0 0 8px 0; }}
   .stats .kpi .val {{ font-size: 30px; }}
   .legend {{ gap: 6px 14px; font-size: 11.5px; flex-direction: column; }}
   .callout {{ padding: 12px 14px; font-size: 13.5px; line-height: 1.55; }}
-  .mstep p {{ font-size: 13.5px; }}
-  .mstep .sh {{ font-size: 21px; }}
   .facts {{ grid-template-columns: 1fr 1fr; }}
   .fact .fv {{ font-size: 21px; }}
   .katex-display {{ overflow-x: auto; overflow-y: hidden; padding-bottom: 4px; }}
@@ -751,7 +748,7 @@ with tab4:
                     key=f"meth_step_{L}", label_visibility="collapsed")
     d = m["steps"][step]
     tag = f'<span class="tag">{d["tag"]}</span>' if d["tag"] else ""
-    st.markdown(f'<div class="mstep"><div class="sh">{d["h"]}{tag}</div><p>{d["txt"]}</p></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="mstep"><div class="mtitle">{d["h"]}{tag}</div><div class="msub">{d["txt"]}</div></div>', unsafe_allow_html=True)
     facts = "".join(f'<div class="fact"><div class="fv">{v}</div><div class="fl">{lab}</div></div>' for v, lab in d["facts"])
     st.markdown(f'<div class="kicker">{m["facts_h"]}</div><div class="facts">{facts}</div>', unsafe_allow_html=True)
     if d.get("try"):
