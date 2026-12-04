@@ -13,7 +13,7 @@ permissions:
   actions: write                # нужно за стъпката, която пази графика активен
 
 env:
-  # >>> ЗАМЕНЕТЕ с точния адрес на приложението (както се отваря в браузъра) <<<
+  # адрес на приложението
   APP_URL: "https://unhcr-refugees-simulator.streamlit.app/"
 
 jobs:
@@ -55,6 +55,10 @@ jobs:
           PY
 
       # GitHub спира автоматичните графици след 60 дни без промени в хранилището.
-      # Тази стъпка ги поддържа активни, без да прави промени в кода.
+      # Тази стъпка „подновява“ графика чрез GitHub API, без да прави промени в кода.
       - name: Keep the schedule active
-        uses: gautamkrishnar/keepalive-workflow@v2
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/keep-awake.yml/enable"
