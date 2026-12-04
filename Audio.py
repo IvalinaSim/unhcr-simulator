@@ -75,14 +75,14 @@ T = {
   # Модул 1
   "m1_panel": "Контролен панел — заетост и производителност",
   "m1_emp": "🎯 Равнище на заетост (%)",
-  "m1_emp_help": "Днес: 35.4% (14 951 реално работещи). Целево равнище в модела: 66%.",
+  "m1_emp_help": "През 2025 г.: 35.4% (14 951 реално работещи). Целево равнище в модела: 66%.",
   "m1_psi": "⚖️ Коефициент на производителност ψ",
-  "m1_psi_help": "ψ = 0.88 – днешното равнище (бежанците генерират 88% от добавената стойност на местен работник в същия сектор). ψ = 1.00 – средното за сектора (сценарий „Само качество“).",
+  "m1_psi_help": "ψ = 0.88 – равнището през 2025 г. (бежанците генерират 88% от добавената стойност на местен работник в същия сектор). ψ = 1.00 – средното за сектора (сценарий „Само качество“).",
   "m1_formal": "☀️ Дял на формалната заетост (%)",
-  "m1_formal_help": "Днес: 76.6% (11 458 регистрирани трудови договора).",
+  "m1_formal_help": "През 2025 г.: 76.6% (11 458 регистрирани трудови договора).",
   "m1_title": "📈 Заетост и производителност",
   "m1_sub": "Как се променят БВП, преките данъци и приходите от ДДС при по-висока заетост и по-добра производителност.",
-  "c_workers": "Реално работещи", "c_workers_d": "+ {n} спрямо днес",
+  "c_workers": "Реално работещи", "c_workers_d": "+ {n} спрямо 2025 г.",
   "c_gdp": "Годишен принос към БВП",
   "c_tax": "Преки данъци и осигуровки",
   "c_vat": "Косвени данъци (ДДС)",
@@ -98,7 +98,7 @@ T = {
   "m2_title": "🎯 Анализ на чувствителността",
   "m2_sub": "Каква част от нереализирания потенциал се превръща в реален БВП при {s}% успеваемост на политиките.",
   "m2_sub_static": "Каква част от нереализирания потенциал се превръща в реален БВП при различна успеваемост на политиките – общо и по правен статут.",
-  "c_curr": "Текущ принос към БВП", "c_curr_d": "калибрирана база",
+  "c_curr": "Принос към БВП през 2025 г.", "c_curr_d": "калибрирана база",
   "c_rec": "Възвърнати пропуснати ползи", "c_rec_d": "{p}% от {gap} потенциал",
   "c_ach": "Общо достигнат принос към БВП", "c_ach_d": "при {s}% успеваемост",
   "m2_break": "Разбивка на възвърнатите ползи по правен статут",
@@ -109,7 +109,7 @@ T = {
   "m3_panel": "Контролен панел — микрополитики",
   "m3_title": "🧩 Микрополитики",
   "m3_sub": "Икономически и фискален ефект от три конкретни мерки при различна степен на изпълнение.",
-  "c_add_gdp": "Допълнителен принос към БВП", "c_add_gdp_d": "{p}% ръст спрямо текущия принос",
+  "c_add_gdp": "Допълнителен принос към БВП", "c_add_gdp_d": "{p}% ръст спрямо приноса през 2025 г.",
   "c_add_tax": "Допълнителни приходи в бюджета", "c_add_tax_d": "преки данъци и осигуровки",
   "th": ["Мярка", "Изпълнение", "Ефект върху БВП", "Фискален ефект"],
   "pol": {
@@ -130,14 +130,14 @@ T = {
   "tabs": ["1 · Employment and productivity", "2 · Sensitivity analysis", "3 · Micro-policies", "4 · Methodology"],
   "m1_panel": "Control panel — employment and productivity",
   "m1_emp": "🎯 Employment rate (%)",
-  "m1_emp_help": "Today: 35.4% (14,951 refugees actually in work). Target rate in the model: 66%.",
+  "m1_emp_help": "In 2025: 35.4% (14,951 refugees actually in work). Target rate in the model: 66%.",
   "m1_psi": "⚖️ Productivity coefficient ψ",
-  "m1_psi_help": "ψ = 0.88 – today's level (refugees generate 88% of the value added of a local worker in the same sector). ψ = 1.00 – the sector average (the “Quality only” scenario).",
+  "m1_psi_help": "ψ = 0.88 – the 2025 level (refugees generate 88% of the value added of a local worker in the same sector). ψ = 1.00 – the sector average (the “Quality only” scenario).",
   "m1_formal": "☀️ Share of formal employment (%)",
-  "m1_formal_help": "Today: 76.6% (11,458 registered employment contracts).",
+  "m1_formal_help": "In 2025: 76.6% (11,458 registered employment contracts).",
   "m1_title": "📈 Employment and productivity",
   "m1_sub": "How GDP, direct taxes and VAT revenue change with higher employment and better productivity.",
-  "c_workers": "Refugees actually in work", "c_workers_d": "+ {n} compared with today",
+  "c_workers": "Refugees actually in work", "c_workers_d": "+ {n} compared with 2025",
   "c_gdp": "Annual contribution to GDP",
   "c_tax": "Direct taxes and social security contributions",
   "c_vat": "Indirect taxes (VAT)",
@@ -152,7 +152,7 @@ T = {
   "m2_title": "🎯 Sensitivity analysis",
   "m2_sub": "What share of the untapped potential turns into actual GDP at a {s}% policy success rate.",
   "m2_sub_static": "What share of the untapped potential turns into actual GDP at different policy success rates – overall and by legal status.",
-  "c_curr": "Current contribution to GDP", "c_curr_d": "calibrated baseline",
+  "c_curr": "Contribution to GDP in 2025", "c_curr_d": "calibrated baseline",
   "c_rec": "Benefits recovered", "c_rec_d": "{p}% of {gap} potential",
   "c_ach": "Total contribution to GDP achieved", "c_ach_d": "at {s}% success",
   "m2_break": "Benefits recovered by legal status",
@@ -162,7 +162,7 @@ T = {
   "m3_panel": "Control panel — micro-policies",
   "m3_title": "🧩 Micro-policies",
   "m3_sub": "The economic and fiscal effect of three specific measures at different levels of implementation.",
-  "c_add_gdp": "Additional contribution to GDP", "c_add_gdp_d": "{p}% growth on the current contribution",
+  "c_add_gdp": "Additional contribution to GDP", "c_add_gdp_d": "{p}% growth on the 2025 contribution",
   "c_add_tax": "Additional budget revenue", "c_add_tax_d": "direct taxes and social security contributions",
   "th": ["Measure", "Implementation", "Effect on GDP", "Fiscal effect"],
   "pol": {
@@ -380,10 +380,10 @@ EXTRA = {
   "reset": "Върни началните стойности",
   "m2_range": "Реалистичен диапазон според модела: 50–90%. Бързи стойности:",
   "m2_none": "Не е избрана нито една група – резултатите са показани за всички групи.",
-  "hero_sub": "Симулатор към доклада „Оценка на макроикономическия принос и фискалния ефект от бежанците в България“. Променете допусканията и вижте как се променят приносът към БВП и приходите в бюджета.",
+  "hero_sub": "Симулатор към доклада „Оценка на макроикономическия принос и фискалния ефект от бежанците в България“. Изходните стойности отразяват положението през 2025 г. Променете допусканията и вижте как се променят приносът към БВП и приходите в бюджета.",
   "k1": "Модул 1", "k2": "Модул 2", "k3": "Модул 3",
-  "bar_curr": "Текущ принос", "bar_add": "Допълнителен принос в сценария", "bar_rest": "Остава до достигане на сценарий „Максимум“",
-  "bar2_curr": "Текущ принос", "bar2_rec": "Възвърнати ползи", "bar2_rest": "Невъзвърнати ползи",
+  "bar_curr": "Принос през 2025 г.", "bar_add": "Допълнителен принос в сценария", "bar_rest": "Остава до достигане на сценарий „Максимум“",
+  "bar2_curr": "Принос през 2025 г.", "bar2_rec": "Възвърнати ползи", "bar2_rest": "Невъзвърнати ползи",
   "total": "Общо",
   "side_about": "Сценариите оценяват потенциала при промяна на определени условия и не са прогноза. Как се изчисляват показателите, е обяснено накратко в раздел „Методология“, а пълното описание на модела е в Приложение 1 към доклада.",
  },
@@ -392,10 +392,10 @@ EXTRA = {
   "reset": "Reset to initial values",
   "m2_range": "Realistic range according to the model: 50–90%. Quick values:",
   "m2_none": "No group is selected – the results are shown for all groups.",
-  "hero_sub": "A simulator accompanying the report “Assessment of the Macroeconomic Contribution and Fiscal Impact of Refugees in Bulgaria”. Change the assumptions and see how the contribution to GDP and budget revenue change.",
+  "hero_sub": "A simulator accompanying the report “Assessment of the Macroeconomic Contribution and Fiscal Impact of Refugees in Bulgaria”. The baseline values reflect the situation in 2025. Change the assumptions and see how the contribution to GDP and budget revenue change.",
   "k1": "Module 1", "k2": "Module 2", "k3": "Module 3",
-  "bar_curr": "Current contribution", "bar_add": "Additional contribution in the scenario", "bar_rest": "Remaining to reach the “Maximum” scenario",
-  "bar2_curr": "Current contribution", "bar2_rec": "Benefits recovered", "bar2_rest": "Benefits not recovered",
+  "bar_curr": "Contribution in 2025", "bar_add": "Additional contribution in the scenario", "bar_rest": "Remaining to reach the “Maximum” scenario",
+  "bar2_curr": "Contribution in 2025", "bar2_rec": "Benefits recovered", "bar2_rest": "Benefits not recovered",
   "total": "Total",
   "side_about": "The scenarios assess the potential if certain conditions change; they are not a forecast. How the indicators are calculated is explained briefly in the “Methodology” tab, and the model is described in full in Annex 1 to the report.",
  },
@@ -576,7 +576,7 @@ METH = {
   "title": "Методология",
   "sub": "Този симулатор изчислява икономическия принос и бюджетния ефект от бежанците в България (общо 85 965 души, от които 42 183 "
          "в трудоспособна възраст). Тъй като в страната липсва единна статистика за доходите по правен статут, моделът работи "
-         "„отдолу нагоре“: изчислява добавената стойност на ниво отделен работещ, сумира я и я сверява с официалните държавни регистри.",
+         "„отдолу нагоре“: изчислява добавената стойност на ниво отделен работещ, сумира я и я сверява с официалните държавни регистри. Оценките се основават на данни от 2025 г. и отразяват положението през тази година.",
   "pick": "Изберете стъпка, за да видите как се формират оценките:",
   "steps": {
    "A": {
@@ -598,7 +598,7 @@ METH = {
     "txt": "Коефициентът ψ сравнява медианната заплата на бежанците в даден сектор със средната за България. Стойност под 1.00 означава "
            "работа под притежаваната квалификация (напр. учителка, работеща като камериерка заради непризната диплома или езикова бариера).",
     "f": [r"\psi_j = \dfrac{\text{Медианна нетна заплата на общността в сектор } j}{\text{Средна нетна заплата в България за сектор } j}"],
-    "facts": [("0.88", "днес (88% от средната производителност)"), ("1.00", "при работа по специалността"), ("1.20", "таван")],
+    "facts": [("0.88", "през 2025 г. (88% от средната производителност)"), ("1.00", "при работа по специалността"), ("1.20", "таван")],
     "where": "Модул 1, плъзгач „ψ“",
    },
    "C": {
@@ -611,7 +611,7 @@ METH = {
     "f": [r"GDP_{current} = \sum_{j=1}^{k} \left(L_{eff,j} \times GVA_{bg,j} \times \psi_j\right)",
           r"GDP_{max} = \sum_{j=1}^{k} \left(L_{target,j} \times GVA_{bg,j} \times \psi_{target,j}\right) \times m_{edu}",
           r"GAP = GDP_{max} - GDP_{current}"],
-    "facts": [("496.3 млн. €", "днес"), ("1 188.9 млн. €", "потенциал („Максимум“)"), ("692.7 млн. €", "пропуснати ползи")],
+    "facts": [("496.3 млн. €", "през 2025 г."), ("1 188.9 млн. €", "потенциал („Максимум“)"), ("692.7 млн. €", "пропуснати ползи")],
     "where": "Модул 1 и 2",
    },
    "D": {
@@ -660,7 +660,7 @@ METH = {
   "title": "Methodology",
   "sub": "This simulator calculates the economic contribution and budgetary impact of refugees in Bulgaria (85,965 people in total, "
          "42,183 of them of working age). As the country has no single set of statistics on income by legal status, the model works "
-         "“bottom-up”: it calculates the value added at the level of each individual worker, adds it up and checks it against official state registers.",
+         "“bottom-up”: it calculates the value added at the level of each individual worker, adds it up and checks it against official state registers. The estimates are based on 2025 data and reflect the situation in that year.",
   "pick": "Choose a step to see how the estimates are built:",
   "steps": {
    "A": {
@@ -682,7 +682,7 @@ METH = {
     "txt": "The coefficient ψ compares refugees' median wage in a given sector with the Bulgarian average. A value below 1.00 means working "
            "below one's qualifications (e.g. a teacher working as a chambermaid because of an unrecognised diploma or a language barrier).",
     "f": [r"\psi_j = \dfrac{\text{Median net wage of the community in sector } j}{\text{Average net wage in Bulgaria in sector } j}"],
-    "facts": [("0.88", "today (88% of average productivity)"), ("1.00", "when working in one's profession"), ("1.20", "cap")],
+    "facts": [("0.88", "in 2025 (88% of average productivity)"), ("1.00", "when working in one's profession"), ("1.20", "cap")],
     "where": "Module 1, the “ψ” slider",
    },
    "C": {
@@ -695,7 +695,7 @@ METH = {
     "f": [r"GDP_{current} = \sum_{j=1}^{k} \left(L_{eff,j} \times GVA_{bg,j} \times \psi_j\right)",
           r"GDP_{max} = \sum_{j=1}^{k} \left(L_{target,j} \times GVA_{bg,j} \times \psi_{target,j}\right) \times m_{edu}",
           r"GAP = GDP_{max} - GDP_{current}"],
-    "facts": [("€496.3 million", "today"), ("€1,188.9 million", "potential (“Maximum”)"), ("€692.7 million", "forgone benefits")],
+    "facts": [("€496.3 million", "in 2025"), ("€1,188.9 million", "potential (“Maximum”)"), ("€692.7 million", "forgone benefits")],
     "where": "Modules 1 and 2",
    },
    "D": {
