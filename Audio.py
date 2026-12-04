@@ -289,6 +289,10 @@ table.rt .d {{ font-size: 12.5px; color: {MGREY}; margin-top: 3px; }}
 .stButton button[kind="primary"], .stButton button[kind="primary"] p {{ background: {TEAL}; border-color: {TEAL}; color: #fff !important; }}
 .stButton button[kind="secondary"] {{ color: {TEAL}; border-color: {LTEAL}; }}
 /* методология */
+.pick {{ font-size: 14px; font-weight: 700; color: {INK}; margin: 4px 0 2px 0; }}
+.mstep .sh {{ font-family: 'PT Sans Narrow', sans-serif; font-size: 25px; color: {INK}; margin-top: 10px; line-height: 1.2; }}
+.mstep .tag {{ display: inline-block; font-family: 'Lato', sans-serif; font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase;
+    color: {TEAL}; border: 1px solid {LTEAL}; padding: 2px 8px; margin-left: 10px; vertical-align: middle; }}
 .mstep p {{ font-size: 14.5px; line-height: 1.6; color: {INK}; margin: 6px 0 0 0; max-width: 900px; }}
 .facts {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin: 4px 0 12px 0; }}
 .fact {{ border-left: 3px solid {TEAL}; padding: 2px 0 2px 12px; }}
@@ -569,202 +573,198 @@ METH = {
  "bg": {
   "kick": "Как работи моделът",
   "title": "Методология",
-  "sub": "Кратко представяне на модела, който стои зад оценките в симулатора. Изберете стъпка, за да видите какво измерва, как се изчислява и къде се използва.",
-  "approach_h": "Подход „отдолу нагоре“ (bottom-up)",
-  "approach": "Отправна точка е изследването на Deloitte за ВКБООН в Полша, изградено върху изчислим модел на общото равновесие (CGE). Такъв модел изисква "
-              "подробни административни данни за заетостта и доходите по правен статут, каквито в България няма. Затова моделът директно сумира "
-              "добавената стойност, създадена от всеки работещ, и я калибрира към официалните регистри – без да заема параметри от чужда литература.",
-  "stats": [("5", "стъпки в изчислителния алгоритъм"), ("10", "формули в пълната спецификация на модела"), ("5", "консервативни допускания, които занижават резултата")],
-  "pick": "Стъпка", "steps_h": "Стъпки на модела – изберете една",
+  "sub": "Този симулатор изчислява икономическия принос и бюджетния ефект от бежанците в България (общо 85 965 души, от които 42 183 "
+         "в трудоспособна възраст). Тъй като в страната липсва единна статистика за доходите по правен статут, моделът работи "
+         "„отдолу нагоре“: изчислява добавената стойност на ниво отделен работещ, сумира я и я сверява с официалните държавни регистри.",
+  "pick": "Изберете стъпка, за да видите как се формират оценките:",
   "steps": {
    "A": {
     "label": "А · Ефективен труд",
-    "h": "Стъпка А: Измерване на ефективното предлагане на труд",
-    "txt": "Броят на хората, които казват, че работят, надценява приноса, ако мнозина работят на непълен работен ден. Затова всеки работещ "
-           "се превръща в еквивалент на пълна заетост (FTE) според седмичните си часове. После обемът се калибрира към броя регистрирани "
-           "трудови договори в ИА ГИТ: извадката задава само структурата на заетостта, а мащабът идва от регистъра.",
+    "h": "А · Колко труд реално се полага",
+    "tag": "Ефективен труд",
+    "txt": "Не всеки работещ е на пълен работен ден. Затова моделът превръща реално отработените часове в еквивалент на пълна заетост (FTE), "
+           "а общият брой на заетите се калибрира спрямо официално регистрираните трудови договори в Главната инспекция по труда.",
     "f": [r"L_{raw} = \sum_{i=1}^{n} \left(\text{Заето лице}_i \times \text{FTE тегло}_i\right)",
           r"L_{true} = \dfrac{\text{Официален брой регистрирани договори}}{\text{Извадков дял на формалната заетост}}"],
-    "facts": [("14 951", "реално работещи"), ("11 458", "с трудов договор"), ("76.6%", "дял на формалната заетост")],
-    "where": "Модул 1 – отправна точка за „Реално работещи“ и „Дял на формалната заетост“.",
+    "facts": [("14 951", "реално работещи"), ("11 458", "с трудов договор"), ("76.6%", "формална заетост")],
+    "where": "Модул 1",
     "try": True,
    },
    "B": {
     "label": "Б · Производителност ψ",
-    "h": "Стъпка Б: Деквалификация и секторна производителност",
-    "txt": "Бежанците често работят под квалификацията си – заради езика или непризнати дипломи. Коефициентът ψ сравнява медианната "
-           "заплата на общността в даден сектор със средната за България в същия сектор. ψ < 1 означава по-ниска добавена стойност от тази "
-           "на местен работник. Горен праг 1.20 и резервна стойност 0.70 при липсващи данни пазят модела от извадкови аномалии.",
+    "h": "Б · На какво ниво работят хората",
+    "tag": "Производителност ψ",
+    "txt": "Коефициентът ψ сравнява медианната заплата на бежанците в даден сектор със средната за България. Стойност под 1.00 означава "
+           "работа под притежаваната квалификация (напр. учителка, работеща като камериерка заради непризната диплома или езикова бариера).",
     "f": [r"\psi_j = \dfrac{\text{Медианна нетна заплата на общността в сектор } j}{\text{Средна нетна заплата в България за сектор } j}"],
-    "facts": [("0.88", "среднопретеглено ψ днес"), ("1.00", "ψ в сценарий „Само качество“"), ("1.20", "горен праг на ψ")],
-    "where": "Модул 1 – плъзгачът „Коефициент на производителност ψ“.",
+    "facts": [("0.88", "днес (88% от средната производителност)"), ("1.00", "при работа по специалността"), ("1.20", "таван")],
+    "where": "Модул 1, плъзгач „ψ“",
    },
    "C": {
     "label": "В · Принос към БВП",
-    "h": "Стъпка В: Принос към БВП и нереализиран потенциал",
-    "txt": "Приносът към БВП се изчислява по производствения метод: ефективният труд по сектори се умножава по брутната добавена стойност "
-           "на един зает в България и се коригира с ψ. Сценарият „Максимум“ допуска 66% заетост, ψ = 1.00 и образователен мултипликатор, "
-           "който отчита реалното образование на хората, а не сегашната им (по-ниска) позиция. Разликата между двата сценария е нереализираният потенциал.",
+    "h": "В · Какво създават за икономиката",
+    "tag": "Принос към БВП",
+    "txt": "Изчислява се, като ефективният труд по сектори се умножи по средната добавена стойност на един зает в България и коефициента ψ. "
+           "Сценарият „Максимум“ показва пълния потенциал при целево равнище на заетост от 66%, работа по специалността (ψ = 1.00) и отчитане "
+           "на реалното образование на хората.",
     "f": [r"GDP_{current} = \sum_{j=1}^{k} \left(L_{eff,j} \times GVA_{bg,j} \times \psi_j\right)",
           r"GDP_{max} = \sum_{j=1}^{k} \left(L_{target,j} \times GVA_{bg,j} \times \psi_{target,j}\right) \times m_{edu}",
           r"GAP = GDP_{max} - GDP_{current}"],
-    "facts": [("496.3 млн. €", "текущ принос"), ("1 188.9 млн. €", "сценарий „Максимум“"), ("692.7 млн. €", "нереализиран потенциал")],
-    "where": "Модул 1 – лентата до сценарий „Максимум“; Модул 2 – пропуснатите ползи по правен статут.",
+    "facts": [("496.3 млн. €", "днес"), ("1 188.9 млн. €", "потенциал („Максимум“)"), ("692.7 млн. €", "пропуснати ползи")],
+    "where": "Модул 1 и 2",
    },
    "D": {
     "label": "Г–Д · Фискален баланс",
-    "h": "Стъпки Г и Д: Потребление и нетен фискален баланс",
-    "txt": "Приходите идват по два канала: ДДС от потреблението на домакинствата и преки данъци и осигуровки от труда. Преките данъци "
-           "се изчисляват само за формално заетите, а разходите (обществени услуги, социални помощи и субсидии за хуманитарно настаняване) – "
-           "за цялата общност от 85 965 души, включително неактивните. В симулатора ДДС расте пропорционално на приноса към БВП, т.е. при "
-           "непроменена структура на потреблението.",
+    "h": "Г–Д · Печели или губи бюджетът",
+    "tag": "Фискален баланс",
+    "txt": "Съпоставя всички данъчни приходи (ДДС от потребление + преки данъци и осигуровки само от хората с трудов договор) с пълните "
+           "държавни разходи за цялата общност от 85 965 души (вкл. деца и пенсионери). В симулатора приходите от ДДС растат пропорционално на БВП.",
     "f": [r"VAT_{rev} = \sum \left(\text{Нетен доход}_i \times MPC_i \times \text{Ефективна ставка на ДДС}\right)",
           r"Tax_{labour} = L_{formal} \times \text{Среден брутен доход} \times \text{Данъчно-осигурителна тежест}",
           r"\text{Баланс} = \left(VAT_{rev} + Tax_{labour}\right) - \text{Публични разходи}"],
-    "facts": [("121.3 млн. €", "ДДС днес"), ("24.3 млн. €", "преки данъци и осигуровки днес"), ("34.6%", "данъчно-осигурителна тежест")],
-    "where": "Модул 1 – „Преки данъци и осигуровки“ и „Косвени данъци (ДДС)“; Модул 3 – фискалният ефект на мерките.",
+    "facts": [("121.3 млн. €", "ДДС"), ("24.3 млн. €", "преки данъци"), ("34.6%", "данъчно-осигурителна тежест")],
+    "where": "Модул 1 и 3",
    },
    "E": {
-    "label": "Симулации",
-    "h": "Симулационен апарат: чувствителност и микрополитики",
-    "txt": "Пълната интеграция е теоретичен оптимум. Затова моделът преизчислява приноса при частична успеваемост на политиките s – "
-           "делът от нереализирания потенциал, който реално се превръща в БВП. Отделно се оценява ефектът на три конкретни мерки: "
-           "езиково обучение (+15% производителност за работещите с доходи под медианата), формализиране на неформалната заетост "
-           "(без ефект върху БВП, но с по-високи приходи) и достъп до детски заведения (изравняване на заетостта при жените и мъжете).",
+    "label": "Симулации на политики",
+    "h": "Симулации на политики",
+    "tag": "",
+    "txt": "Тъй като 100% интеграция е теоретичен максимум, коефициентът на успеваемост (s) показва каква част от пропуснатите ползи се връща "
+           "в икономиката при реалистични цели. Отделно се оценява ефектът от три конкретни мерки: езиково обучение, изсветляване на сивия "
+           "сектор и достъп до детски градини.",
     "f": [r"GDP_{achieved}(s) = GDP_{current} + GAP \times s"],
-    "facts": [("50–90%", "реалистичен диапазон на s"), ("3", "изолирани интервенции")],
-    "where": "Модул 2 – плъзгачът „Успеваемост на политиките“; Модул 3 – трите микрополитики.",
+    "facts": [("50–90%", "реалистичен диапазон на s"), ("3", "конкретни мерки")],
+    "where": "Модул 2 и 3",
    },
   },
-  "f_h": "Формули", "facts_h": "Ключови стойности", "where_h": "Къде в симулатора",
+  "f_h": "Формули", "facts_h": "Ключови стойности", "where_h": "В симулатора",
   "try_h": "Пробвайте: седмични работни часове", "try_res": "FTE тегло: <b>{w}</b>",
-  "safe_h": "Пет консервативни допускания",
+  "safe_h": "Защо оценките са консервативни (5 вградени ограничения)",
+  "safe_intro": "Моделът умишлено изчислява долната граница на ефекта, за да избегне надценяване:",
   "safe": [
-   ("Редукция на извадковата заетост", "калибрирането към регистрите занижава заетостта, отчетена в проучването."),
-   ("Изолиране на неформалната заетост", "хората без трудов договор не участват в преките данъци, макар да създават добавена стойност."),
-   ("Медиани вместо средни стойности", "единични високоплатени специалисти не изкривяват коефициента ψ."),
-   ("Таван на производителността", "ψ ≤ 1.20, за да не се надценява приносът в сектори с много извънреден труд."),
-   ("Максимална фискална тежест", "пълните публични разходи се начисляват на всеки член на общността."),
+   ("По-ниска заетост", "данните от анкетата са намалени надолу, за да съвпаднат с официалните трудови договори."),
+   ("Нула преки данъци от сивия сектор", "работещите без договор не носят преки данъчни приходи в модела."),
+   ("Медианни доходи", "използват се медиани вместо средни стойности, за да не изкривяват резултата единични високи заплати."),
+   ("Таван на производителността", "коефициентът ψ е ограничен до 1.20."),
+   ("Пълни разходи за всички", "публичните разходи (здравеопазване, образование, инфраструктура) се начисляват на всеки от 85 965-те души, независимо дали работи."),
   ],
-  "safe_note": "Щом нетният фискален баланс остава положителен дори при всички тези ограничения, при по-реалистични допускания въздействието би било още по-голямо.",
-  "data_h": "Данни",
-  "data": "SEIS 2025 (социално-икономическо проучване на ВКБООН сред принудително разселеното население) · НСИ (брутна добавена стойност и заплати по сектори) · "
-          "ИА ГИТ (регистрирани трудови договори) · ДАБ (данни за лицата с международна закрила).",
-  "full": "Пълното описание на модела, включително всички формули и допускания, е в Приложение 1 към доклада.",
+  "safe_note": "Ако бюджетният баланс е положителен дори при тези строги ограничения, реалният икономически ефект е още по-голям.",
+  "data_h": "Източници на данни",
+  "data": "Социално-икономическо проучване на ВКБООН (SEIS 2025) · Национален статистически институт (НСИ) · "
+          "Главна инспекция по труда (ИА ГИТ) · Държавна агенция за бежанците (ДАБ).",
+  "full": "Пълната методология е описана в Приложение 1 към доклада.",
  },
  "en": {
   "kick": "How the model works",
   "title": "Methodology",
-  "sub": "A brief overview of the model behind the simulator's estimates. Choose a step to see what it measures, how it is calculated and where it is used.",
-  "approach_h": "A bottom-up approach",
-  "approach": "The starting point is the Deloitte study for UNHCR in Poland, which is built on a computable general equilibrium (CGE) model. Such a model "
-              "requires detailed administrative data on employment and income by legal status, which do not exist in Bulgaria. The model therefore "
-              "directly adds up the value added created by each worker and calibrates it against official registers – without borrowing parameters from foreign literature.",
-  "stats": [("5", "steps in the computational algorithm"), ("10", "formulas in the full specification of the model"), ("5", "conservative assumptions that understate the result")],
-  "pick": "Step", "steps_h": "Model steps – choose one",
+  "sub": "This simulator calculates the economic contribution and budgetary impact of refugees in Bulgaria (85,965 people in total, "
+         "42,183 of them of working age). As the country has no single set of statistics on income by legal status, the model works "
+         "“bottom-up”: it calculates the value added at the level of each individual worker, adds it up and checks it against official state registers.",
+  "pick": "Choose a step to see how the estimates are built:",
   "steps": {
    "A": {
     "label": "A · Effective labour",
-    "h": "Step A: Measuring effective labour supply",
-    "txt": "Counting the people who say they work overstates the contribution when many of them work part-time. Each worker is therefore "
-           "converted into a full-time equivalent (FTE) based on weekly hours. The volume is then calibrated against the number of registered "
-           "employment contracts at the General Labour Inspectorate: the sample sets only the structure of employment, while the scale comes from the register.",
+    "h": "A · How much work is actually done",
+    "tag": "Effective labour",
+    "txt": "Not every worker is employed full-time. The model therefore converts the hours actually worked into full-time equivalents (FTE), "
+           "and the total number of people in work is calibrated against the employment contracts officially registered with the General Labour Inspectorate.",
     "f": [r"L_{raw} = \sum_{i=1}^{n} \left(\text{Employed person}_i \times \text{FTE weight}_i\right)",
           r"L_{true} = \dfrac{\text{Official number of registered contracts}}{\text{Sample share of formal employment}}"],
-    "facts": [("14,951", "refugees actually in work"), ("11,458", "with an employment contract"), ("76.6%", "share of formal employment")],
-    "where": "Module 1 – the starting point for “Refugees actually in work” and “Share of formal employment”.",
+    "facts": [("14,951", "refugees actually in work"), ("11,458", "with an employment contract"), ("76.6%", "formal employment")],
+    "where": "Module 1",
     "try": True,
    },
    "B": {
     "label": "B · Productivity ψ",
-    "h": "Step B: Deskilling and sectoral productivity",
-    "txt": "Refugees often work below their qualifications – because of language or unrecognised diplomas. The coefficient ψ compares the "
-           "community's median wage in a sector with the Bulgarian average in the same sector. ψ < 1 means lower value added than that of a local "
-           "worker. An upper cap of 1.20 and a fallback value of 0.70 where data are missing protect the model from sample anomalies.",
+    "h": "B · At what level people work",
+    "tag": "Productivity ψ",
+    "txt": "The coefficient ψ compares refugees' median wage in a given sector with the Bulgarian average. A value below 1.00 means working "
+           "below one's qualifications (e.g. a teacher working as a chambermaid because of an unrecognised diploma or a language barrier).",
     "f": [r"\psi_j = \dfrac{\text{Median net wage of the community in sector } j}{\text{Average net wage in Bulgaria in sector } j}"],
-    "facts": [("0.88", "weighted average ψ today"), ("1.00", "ψ in the “Quality only” scenario"), ("1.20", "upper cap on ψ")],
-    "where": "Module 1 – the “Productivity coefficient ψ” slider.",
+    "facts": [("0.88", "today (88% of average productivity)"), ("1.00", "when working in one's profession"), ("1.20", "cap")],
+    "where": "Module 1, the “ψ” slider",
    },
    "C": {
     "label": "C · Contribution to GDP",
-    "h": "Step C: Contribution to GDP and the untapped potential",
-    "txt": "The contribution to GDP is calculated using the production approach: effective labour by sector is multiplied by gross value added "
-           "per employed person in Bulgaria and adjusted by ψ. The “Maximum” scenario assumes 66% employment, ψ = 1.00 and an educational "
-           "multiplier that reflects people's actual education rather than their current (lower) job. The difference between the two scenarios is the untapped potential.",
+    "h": "C · What they create for the economy",
+    "tag": "Contribution to GDP",
+    "txt": "It is calculated by multiplying effective labour by sector by the average value added per employed person in Bulgaria and by the coefficient ψ. "
+           "The “Maximum” scenario shows the full potential with a target employment rate of 66%, work in line with people's profession (ψ = 1.00) "
+           "and account taken of people's actual education.",
     "f": [r"GDP_{current} = \sum_{j=1}^{k} \left(L_{eff,j} \times GVA_{bg,j} \times \psi_j\right)",
           r"GDP_{max} = \sum_{j=1}^{k} \left(L_{target,j} \times GVA_{bg,j} \times \psi_{target,j}\right) \times m_{edu}",
           r"GAP = GDP_{max} - GDP_{current}"],
-    "facts": [("€496.3 million", "current contribution"), ("€1,188.9 million", "“Maximum” scenario"), ("€692.7 million", "untapped potential")],
-    "where": "Module 1 – the bar towards the “Maximum” scenario; Module 2 – forgone benefits by legal status.",
+    "facts": [("€496.3 million", "today"), ("€1,188.9 million", "potential (“Maximum”)"), ("€692.7 million", "forgone benefits")],
+    "where": "Modules 1 and 2",
    },
    "D": {
     "label": "D–E · Fiscal balance",
-    "h": "Steps D and E: Consumption and net fiscal balance",
-    "txt": "Revenue comes through two channels: VAT on household consumption and direct taxes and social security contributions on labour. "
-           "Direct taxes are calculated for formally employed people only, while expenditure (public services, social assistance and subsidies "
-           "for humanitarian accommodation) is charged to the whole community of 85,965 people, including the inactive. In the simulator, VAT "
-           "grows in proportion to the contribution to GDP, i.e. with an unchanged consumption structure.",
+    "h": "D–E · Does the budget gain or lose",
+    "tag": "Fiscal balance",
+    "txt": "It sets all tax revenue (VAT on consumption + direct taxes and social security contributions from people with an employment contract only) "
+           "against the full public expenditure for the whole community of 85,965 people (including children and pensioners). In the simulator, "
+           "VAT revenue grows in proportion to GDP.",
     "f": [r"VAT_{rev} = \sum \left(\text{Net income}_i \times MPC_i \times \text{Effective VAT rate}\right)",
           r"Tax_{labour} = L_{formal} \times \text{Average gross income} \times \text{Tax wedge}",
           r"\text{Balance} = \left(VAT_{rev} + Tax_{labour}\right) - \text{Public expenditure}"],
-    "facts": [("€121.3 million", "VAT today"), ("€24.3 million", "direct taxes and contributions today"), ("34.6%", "tax wedge")],
-    "where": "Module 1 – “Direct taxes and social security contributions” and “Indirect taxes (VAT)”; Module 3 – the fiscal effect of the measures.",
+    "facts": [("€121.3 million", "VAT"), ("€24.3 million", "direct taxes"), ("34.6%", "tax wedge")],
+    "where": "Modules 1 and 3",
    },
    "E": {
-    "label": "Simulations",
-    "h": "Simulation module: sensitivity and micro-policies",
-    "txt": "Full integration is a theoretical optimum. The model therefore recalculates the contribution at a partial policy success rate s – "
-           "the share of the untapped potential that actually turns into GDP. In addition, it assesses the effect of three specific measures: "
-           "language training (+15% productivity for workers earning below the median), formalisation of informal employment (no effect on GDP "
-           "but higher revenue) and access to childcare (equal employment rates for women and men).",
+    "label": "Policy simulations",
+    "h": "Policy simulations",
+    "tag": "",
+    "txt": "As 100% integration is a theoretical maximum, the success rate (s) shows what share of the forgone benefits returns to the economy "
+           "under realistic targets. In addition, the effect of three specific measures is assessed: language training, bringing informal "
+           "work out of the grey economy and access to kindergartens.",
     "f": [r"GDP_{achieved}(s) = GDP_{current} + GAP \times s"],
-    "facts": [("50–90%", "realistic range of s"), ("3", "isolated interventions")],
-    "where": "Module 2 – the “Policy success rate” slider; Module 3 – the three micro-policies.",
+    "facts": [("50–90%", "realistic range of s"), ("3", "specific measures")],
+    "where": "Modules 2 and 3",
    },
   },
-  "f_h": "Formulas", "facts_h": "Key values", "where_h": "Where in the simulator",
+  "f_h": "Formulas", "facts_h": "Key values", "where_h": "In the simulator",
   "try_h": "Try it: weekly working hours", "try_res": "FTE weight: <b>{w}</b>",
-  "safe_h": "Five conservative assumptions",
+  "safe_h": "Why the estimates are conservative (5 built-in restrictions)",
+  "safe_intro": "The model deliberately calculates the lower bound of the effect to avoid overestimation:",
   "safe": [
-   ("Reduction of sample employment", "calibration against the registers lowers the employment rate reported in the survey."),
-   ("Isolation of informal employment", "people without an employment contract are excluded from direct taxes, even though they create value added."),
-   ("Medians instead of means", "individual highly paid specialists do not distort the ψ coefficient."),
-   ("Productivity cap", "ψ ≤ 1.20, so that the contribution is not overstated in sectors with a lot of overtime."),
-   ("Maximum fiscal burden", "full public expenditure is charged to every member of the community."),
+   ("Lower employment", "survey data have been adjusted downwards to match official employment contracts."),
+   ("Zero direct taxes from the grey economy", "people working without a contract generate no direct tax revenue in the model."),
+   ("Median incomes", "medians are used instead of means, so that individual high salaries do not distort the result."),
+   ("Productivity cap", "the coefficient ψ is capped at 1.20."),
+   ("Full costs for everyone", "public expenditure (healthcare, education, infrastructure) is charged to each of the 85,965 people, whether or not they work."),
   ],
-  "safe_note": "If the net fiscal balance stays positive even with all these restrictions in place, the impact would be even greater under more realistic assumptions.",
-  "data_h": "Data",
-  "data": "SEIS 2025 (UNHCR's socio-economic survey of the forcibly displaced population) · NSI (gross value added and wages by sector) · "
-          "General Labour Inspectorate (registered employment contracts) · State Agency for Refugees (data on people with international protection).",
-  "full": "The model is described in full, including all formulas and assumptions, in Annex 1 to the report.",
+  "safe_note": "If the budget balance is positive even under these strict restrictions, the real economic effect is even greater.",
+  "data_h": "Data sources",
+  "data": "UNHCR Socio-Economic Insights Survey (SEIS 2025) · National Statistical Institute (NSI) · "
+          "General Labour Inspectorate · State Agency for Refugees (SAR).",
+  "full": "The full methodology is set out in Annex 1 to the report.",
  },
 }
 
 with tab4:
     m = METH[L]
     header(m["kick"], m["title"], m["sub"])
-    st.markdown(f'<div class="callout" style="margin-top:0"><b>{m["approach_h"]}.</b> {m["approach"]}</div>'
-                + kpis([kpi(lab, v, "", c) for (v, lab), c in zip(m["stats"], (TEAL, BLUE, DMAG))]).replace('class="kpis"', 'class="kpis stats"'),
-                unsafe_allow_html=True)
+    st.markdown(f'<div class="pick">{m["pick"]}</div>', unsafe_allow_html=True)
     keys = list(m["steps"].keys())
-    st.markdown(f'<div class="kicker" style="margin-top:22px">{m["steps_h"]}</div>', unsafe_allow_html=True)
     step = st.radio(m["pick"], keys, horizontal=True, format_func=lambda k: m["steps"][k]["label"],
                     key=f"meth_step_{L}", label_visibility="collapsed")
     d = m["steps"][step]
-    st.markdown(f'<div class="mstep"><div class="mtitle" style="font-size:24px">{d["h"]}</div><p>{d["txt"]}</p>'
-                f'<div class="kicker" style="margin-top:14px">{m["f_h"]}</div></div>', unsafe_allow_html=True)
-    for f in d["f"]:
-        st.latex(f)
+    tag = f'<span class="tag">{d["tag"]}</span>' if d["tag"] else ""
+    st.markdown(f'<div class="mstep"><div class="sh">{d["h"]}{tag}</div><p>{d["txt"]}</p></div>', unsafe_allow_html=True)
+    facts = "".join(f'<div class="fact"><div class="fv">{v}</div><div class="fl">{lab}</div></div>' for v, lab in d["facts"])
+    st.markdown(f'<div class="kicker">{m["facts_h"]}</div><div class="facts">{facts}</div>', unsafe_allow_html=True)
     if d.get("try"):
         hrs = st.slider(m["try_h"], 0, 60, 40, 1, key=f"meth_try_{L}")
         w = 1.0 if hrs >= 35 else 0.5 if hrs >= 15 else 0.3
-        st.markdown(f'<div class="src" style="margin-top:-6px">{m["try_res"].format(w=f"{w:.1f}")}</div>', unsafe_allow_html=True)
-    facts = "".join(f'<div class="fact"><div class="fv">{v}</div><div class="fl">{lab}</div></div>' for v, lab in d["facts"])
-    st.markdown(f'<div class="kicker">{m["facts_h"]}</div><div class="facts">{facts}</div>'
-                f'<div class="where"><b>{m["where_h"]}:</b> {d["where"]}</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="hint">{m["try_res"].format(w=f"{w:.1f}")}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="kicker" style="margin-top:6px">{m["f_h"]}</div>', unsafe_allow_html=True)
+    for f in d["f"]:
+        st.latex(f)
+    st.markdown(f'<div class="where"><b>{m["where_h"]}:</b> {d["where"]}</div>', unsafe_allow_html=True)
     with st.expander(m["safe_h"]):
-        st.markdown("".join(f'<p class="safe"><b>{a}</b> – {b}</p>' for a, b in m["safe"])
-                    + f'<div class="callout" style="margin-top:8px">{m["safe_note"]}</div>', unsafe_allow_html=True)
+        st.markdown(f'<p class="safe">{m["safe_intro"]}</p>'
+                    + "".join(f'<p class="safe">• <b>{a}:</b> {b}</p>' for a, b in m["safe"])
+                    + f'<div class="callout" style="margin-top:10px">{m["safe_note"]}</div>', unsafe_allow_html=True)
     with st.expander(m["data_h"]):
         st.markdown(f'<p class="safe">{m["data"]}</p><p class="safe">{m["full"]}</p>', unsafe_allow_html=True)
 
