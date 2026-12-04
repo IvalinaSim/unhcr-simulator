@@ -289,6 +289,8 @@ table.rt .d {{ font-size: 12.5px; color: {MGREY}; margin-top: 3px; }}
 .stButton button[kind="primary"], .stButton button[kind="primary"] p {{ background: {TEAL}; border-color: {TEAL}; color: #fff !important; }}
 .stButton button[kind="secondary"] {{ color: {TEAL}; border-color: {LTEAL}; }}
 /* методология */
+[class*="st-key-meth_step"] div[role="radiogroup"] {{ justify-content: flex-start; gap: 2px 6px; }}
+[class*="st-key-meth_step"] label p, [class*="st-key-meth_step"] label {{ font-size: 13px !important; font-weight: 400 !important; letter-spacing: 0 !important; }}
 .pick {{ font-size: 14px; font-weight: 700; color: {INK}; margin: 4px 0 2px 0; }}
 .mstep {{ margin-top: 14px; }}
 .mstep .tag {{ display: inline-block; font-family: 'Lato', sans-serif; font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase;
@@ -763,4 +765,7 @@ with tab4:
         st.markdown(f'<p class="safe">{m["data"]}</p><p class="safe">{m["full"]}</p>', unsafe_allow_html=True)
 
 
-st.markdown(f'<div class="foot">{t["side_about"]}<br>{t["footer"]}</div>', unsafe_allow_html=True)
+# бележката под модулите 1–3 (не се показва в „Методология“)
+for _tab in (tab1, tab2, tab3):
+    with _tab:
+        st.markdown(f'<div class="foot">{t["side_about"]}<br>{t["footer"]}</div>', unsafe_allow_html=True)
