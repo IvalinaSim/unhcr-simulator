@@ -751,10 +751,6 @@ with tab4:
     st.markdown(f'<div class="mstep"><div class="mtitle">{d["h"]}{tag}</div><div class="msub">{d["txt"]}</div></div>', unsafe_allow_html=True)
     facts = "".join(f'<div class="fact"><div class="fv">{v}</div><div class="fl">{lab}</div></div>' for v, lab in d["facts"])
     st.markdown(f'<div class="kicker">{m["facts_h"]}</div><div class="facts">{facts}</div>', unsafe_allow_html=True)
-    if d.get("try"):
-        hrs = st.slider(m["try_h"], 0, 60, 40, 1, key=f"meth_try_{L}")
-        w = 1.0 if hrs >= 35 else 0.5 if hrs >= 15 else 0.3
-        st.markdown(f'<div class="hint">{m["try_res"].format(w=f"{w:.1f}")}</div>', unsafe_allow_html=True)
     st.markdown(f'<div class="kicker" style="margin-top:6px">{m["f_h"]}</div>', unsafe_allow_html=True)
     for f in d["f"]:
         st.latex(f)
