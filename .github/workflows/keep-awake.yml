@@ -1,0 +1,60 @@
+# Държи приложението будно: отваря го на всеки 6 часа (Streamlit Community Cloud
+# приспива приложенията след 12 часа без посещения).
+# Файлът трябва да е в хранилището на път: .github/workflows/keep-awake.yml
+
+name: Keep Streamlit app awake
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"     # на всеки 6 часа (в 00:17, 06:17, 12:17, 18:17 UTC)
+  workflow_dispatch:            # бутон „Run workflow“ за ръчен тест
+
+permissions:
+  actions: write                # нужно за стъпката, която пази графика активен
+
+env:
+  # >>> ЗАМЕНЕТЕ с точния адрес на приложението (както се отваря в браузъра) <<<
+  APP_URL: "https://unhcr-refugees-simulator.streamlit.app/"
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install browser
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Open the app (and wake it up if it is asleep)
+        run: |
+          python - <<'PY'
+          import os
+          from playwright.sync_api import sync_playwright
+
+          url = os.environ["APP_URL"]
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page()
+              page.goto(url, wait_until="domcontentloaded", timeout=90_000)
+              page.wait_for_timeout(8_000)
+              wake = page.get_by_role("button", name="Yes, get this app back up!")
+              if wake.count() > 0:
+                  print("The app was asleep - waking it up...")
+                  wake.first.click()
+                  page.wait_for_timeout(90_000)
+              else:
+                  print("The app is awake.")
+              page.wait_for_timeout(10_000)
+              print("Page title:", page.title())
+              browser.close()
+          PY
+
+      # GitHub спира автоматичните графици след 60 дни без промени в хранилището.
+      # Тази стъпка ги поддържа активни, без да прави промени в кода.
+      - name: Keep the schedule active
+        uses: gautamkrishnar/keepalive-workflow@v2
