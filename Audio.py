@@ -658,87 +658,87 @@ METH = {
  "en": {
   "kick": "How the model works",
   "title": "Methodology",
-  "sub": "This simulator calculates the economic contribution and budgetary impact of refugees in Bulgaria (85,965 people in total, "
-         "42,183 of them of working age). As the country has no single set of statistics on income by legal status, the model works "
-         "“bottom-up”: it calculates the value added at the level of each individual worker, adds it up and checks it against official state registers. The estimates are based on 2025 data and reflect the situation in that year.",
-  "pick": "Choose a step to see how the estimates are built:",
+  "sub": "This simulator estimates the economic contribution and budgetary impact of refugees in Bulgaria (85,965 people in total, "
+         "including 42,183 of working age). Because Bulgaria lacks unified income statistics broken down by legal status, the model uses "
+         "a bottom-up approach: it calculates value added at the individual worker level, aggregates it nationally, and calibrates it against "
+         "official state registries. The estimates are based on 2025 data and reflect the situation in that year.",
+  "pick": "Select a step to see how the estimates are calculated:",
   "steps": {
    "A": {
     "label": "A · Effective labour",
-    "h": "A · How much work is actually done",
+    "h": "A · How much labour is actually supplied",
     "tag": "Effective labour",
-    "txt": "Not every worker is employed full-time. The model therefore converts the hours actually worked into full-time equivalents (FTE), "
-           "and the total number of people in work is calibrated against the employment contracts officially registered with the General Labour Inspectorate.",
+    "txt": "Not everyone who is employed works full-time. The model converts actual weekly hours worked into full-time equivalents (FTE), "
+           "and calibrates the total number of workers against officially registered employment contracts from the General Labour Inspectorate (GLI).",
     "f": [r"L_{raw} = \sum_{i=1}^{n} \left(\text{Employed person}_i \times \text{FTE weight}_i\right)",
           r"L_{true} = \dfrac{\text{Official number of registered contracts}}{\text{Sample share of formal employment}}"],
-    "facts": [("14,951", "refugees actually in work"), ("11,458", "with an employment contract"), ("76.6%", "formal employment")],
+    "facts": [("14,951", "actual workers"), ("11,458", "with a formal contract"), ("76.6%", "formal employment")],
     "where": "Module 1",
-    "try": True,
    },
    "B": {
     "label": "B · Productivity ψ",
-    "h": "B · At what level people work",
+    "h": "B · At what skill level people work",
     "tag": "Productivity ψ",
-    "txt": "The coefficient ψ compares refugees' median wage in a given sector with the Bulgarian average. A value below 1.00 means working "
-           "below one's qualifications (e.g. a teacher working as a chambermaid because of an unrecognised diploma or a language barrier).",
+    "txt": "The ψ (psi) coefficient compares refugees' median wage in a given sector to the national average in Bulgaria. A value below 1.00 "
+           "indicates underemployment or working below one's qualifications (e.g. a teacher working as a chambermaid due to unrecognised "
+           "credentials or language barriers).",
     "f": [r"\psi_j = \dfrac{\text{Median net wage of the community in sector } j}{\text{Average net wage in Bulgaria in sector } j}"],
-    "facts": [("0.88", "in 2025 (88% of average productivity)"), ("1.00", "when working in one's profession"), ("1.20", "cap")],
-    "where": "Module 1, the “ψ” slider",
+    "facts": [("0.88", "in 2025 (88% of average productivity)"), ("1.00", "when working in one's field"), ("1.20", "cap")],
+    "where": "Module 1, “ψ” slider",
    },
    "C": {
-    "label": "C · Contribution to GDP",
-    "h": "C · What they create for the economy",
-    "tag": "Contribution to GDP",
-    "txt": "It is calculated by multiplying effective labour by sector by the average value added per employed person in Bulgaria and by the coefficient ψ. "
-           "The “Maximum” scenario shows the full potential with a target employment rate of 66%, work in line with people's profession (ψ = 1.00) "
-           "and account taken of people's actual education.",
+    "label": "C · GDP contribution",
+    "h": "C · What they contribute to the economy",
+    "tag": "GDP contribution",
+    "txt": "Calculated by multiplying effective labour by sector × average gross value added (GVA) per worker in Bulgaria × ψ. The “Maximum” "
+           "scenario illustrates the full potential at a target employment rate of 66%, full skill matching (ψ = 1.00), and accounting for "
+           "people's actual education levels.",
     "f": [r"GDP_{current} = \sum_{j=1}^{k} \left(L_{eff,j} \times GVA_{bg,j} \times \psi_j\right)",
           r"GDP_{max} = \sum_{j=1}^{k} \left(L_{target,j} \times GVA_{bg,j} \times \psi_{target,j}\right) \times m_{edu}",
           r"GAP = GDP_{max} - GDP_{current}"],
-    "facts": [("€496.3 million", "in 2025"), ("€1,188.9 million", "potential (“Maximum”)"), ("€692.7 million", "forgone benefits")],
-    "where": "Modules 1 and 2",
+    "facts": [("€496.3M", "in 2025"), ("€1,188.9M", "potential (“Maximum”)"), ("€692.7M", "untapped potential")],
+    "where": "Modules 1 & 2",
    },
    "D": {
-    "label": "D–E · Fiscal balance",
-    "h": "D–E · Does the budget gain or lose",
-    "tag": "Fiscal balance",
-    "txt": "It sets all tax revenue (VAT on consumption + direct taxes and social security contributions from people with an employment contract only) "
-           "against the full public expenditure for the whole community of 85,965 people (including children and pensioners). In the simulator, "
-           "VAT revenue grows in proportion to GDP.",
+    "label": "D–E · Net fiscal balance",
+    "h": "D–E · Does the budget gain or lose?",
+    "tag": "Net fiscal balance",
+    "txt": "Compares all tax revenues (VAT from consumption + direct income taxes and social contributions from formally employed workers only) "
+           "against the full public expenditure for the entire population of 85,965 people (including children and pensioners). In the simulator, "
+           "VAT revenues scale proportionally with GDP.",
     "f": [r"VAT_{rev} = \sum \left(\text{Net income}_i \times MPC_i \times \text{Effective VAT rate}\right)",
           r"Tax_{labour} = L_{formal} \times \text{Average gross income} \times \text{Tax wedge}",
           r"\text{Balance} = \left(VAT_{rev} + Tax_{labour}\right) - \text{Public expenditure}"],
-    "facts": [("€121.3 million", "VAT"), ("€24.3 million", "direct taxes"), ("34.6%", "tax wedge")],
-    "where": "Modules 1 and 3",
+    "facts": [("€121.3M", "VAT"), ("€24.3M", "direct taxes"), ("34.6%", "tax wedge")],
+    "where": "Modules 1 & 3",
    },
    "E": {
     "label": "Policy simulations",
     "h": "Policy simulations",
     "tag": "",
-    "txt": "As 100% integration is a theoretical maximum, the success rate (s) shows what share of the forgone benefits returns to the economy "
-           "under realistic targets. In addition, the effect of three specific measures is assessed: language training, bringing informal "
-           "work out of the grey economy and access to kindergartens.",
+    "txt": "Since 100% integration is a theoretical ceiling, the success rate (s) shows how much of the untapped potential is unlocked under "
+           "realistic policy targets. Separately, the model evaluates the standalone impact of three targeted measures: language training, "
+           "formalising informal work, and expanding access to childcare.",
     "f": [r"GDP_{achieved}(s) = GDP_{current} + GAP \times s"],
-    "facts": [("50–90%", "realistic range of s"), ("3", "specific measures")],
-    "where": "Modules 2 and 3",
+    "facts": [("50–90%", "realistic range for s"), ("3", "targeted measures")],
+    "where": "Modules 2 & 3",
    },
   },
-  "f_h": "Formulas", "facts_h": "Key values", "where_h": "In the simulator",
-  "try_h": "Try it: weekly working hours", "try_res": "FTE weight: <b>{w}</b>",
-  "safe_h": "Why the estimates are conservative (5 built-in restrictions)",
-  "safe_intro": "The model deliberately calculates the lower bound of the effect to avoid overestimation:",
+  "f_h": "Formulas", "facts_h": "Key figures", "where_h": "In the simulator",
+  "safe_h": "Why the estimates are conservative (5 built-in safeguards)",
+  "safe_intro": "The model intentionally calculates the lower bound of the impact to avoid overestimation:",
   "safe": [
-   ("Lower employment", "survey data have been adjusted downwards to match official employment contracts."),
-   ("Zero direct taxes from the grey economy", "people working without a contract generate no direct tax revenue in the model."),
-   ("Median incomes", "medians are used instead of means, so that individual high salaries do not distort the result."),
-   ("Productivity cap", "the coefficient ψ is capped at 1.20."),
-   ("Full costs for everyone", "public expenditure (healthcare, education, infrastructure) is charged to each of the 85,965 people, whether or not they work."),
+   ("Lower employment baseline", "survey data is calibrated downward to match official employment contracts."),
+   ("Zero direct taxes from informal work", "workers without formal contracts generate no direct tax revenue in the model."),
+   ("Median incomes", "medians are used instead of averages so that a few high earners do not skew the results."),
+   ("Productivity cap", "the ψ coefficient is capped at 1.20."),
+   ("Full public costs for everyone", "public spending (healthcare, education, infrastructure) is assigned to all 85,965 people, regardless of whether they work."),
   ],
-  "safe_note": "If the budget balance is positive even under these strict restrictions, the real economic effect is even greater.",
+  "safe_note": "If the fiscal balance remains positive even under these strict constraints, the real-world economic impact is even greater.",
   "data_h": "Data sources",
   "data": "UNHCR Socio-Economic Insights Survey (SEIS 2025) · National Statistical Institute (NSI) · "
-          "General Labour Inspectorate · State Agency for Refugees (SAR).",
-  "full": "The full methodology is set out in Annex 1 to the report.",
+          "General Labour Inspectorate (GLI) · State Agency for Refugees (SAR).",
+  "full": "The full methodology is detailed in Annex 1 of the report.",
  },
 }
 
